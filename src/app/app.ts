@@ -1,11 +1,13 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Shared } from '../shared/shared';
+import { Layout } from "../components/layout/layout";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [...Shared, Layout],
+  standalone: true,
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
 export class App {
   protected readonly title = signal('Invoice');

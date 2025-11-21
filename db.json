@@ -1,0 +1,38 @@
+{
+  "invoices": [
+    {
+      "id": "1",
+      "billFrom": {
+        "street": "21 Parliament Road",
+        "city": "London",
+        "postCode": "SW1A 1AA",
+        "country": "UK"
+      },
+      "clientName": "Ada Lovelace",
+      "clientEmail": "ada@example.com",
+      "billTo": {
+        "street": "45 Innovation Street",
+        "city": "London",
+        "postCode": "EC1A 4XY",
+        "country": "UK"
+      },
+      "invoiceDate": "2025-05-15",
+      "paymentTerms": "Net 7 Days",
+      "projectDescription": "Web Development",
+      "items": [
+        {
+          "itemName": "Website Development",
+          "quantity": 5,
+          "price": 600
+        },
+        {
+          "itemName": "App Development",
+          "quantity": 3,
+          "price": 3456
+        }
+      ],
+      "total": 13368,
+      "status": "Paid"
+    }
+  ]
+}

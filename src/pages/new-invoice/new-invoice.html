@@ -1,0 +1,154 @@
+<div class="container py-5">
+  <!-- Page Title -->
+  <h2 class="fw-bold mb-4">New Invoice</h2>
+
+  <h6 class="text-primary fw-bold mb-3">Bill From</h6>
+
+  <div class="mb-4">
+    <label class="form-label">Street Address</label>
+    <input type="text" class="form-control" [(ngModel)]="createNewInvoice.billFrom!.street" />
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-4 mb-3">
+      <label class="form-label">City</label>
+      <input type="text" class="form-control" [(ngModel)]="createNewInvoice.billFrom!.city" />
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Post Code</label>
+      <input type="text" class="form-control" [(ngModel)]="createNewInvoice.billFrom!.postCode" />
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Country</label>
+      <input type="text" class="form-control" [(ngModel)]="createNewInvoice.billFrom!.country" />
+    </div>
+  </div>
+
+  <!-- ================= BILL TO ================= -->
+  <h6 class="text-primary fw-bold mb-3">Bill To</h6>
+
+  <div class="mb-4">
+    <label class="form-label">Client's Name</label>
+    <input type="text" class="form-control" [(ngModel)]="createNewInvoice.clientName" />
+  </div>
+
+  <div class="mb-4">
+    <label class="form-label">Client's Email</label>
+    <input
+      type="email"
+      class="form-control"
+      placeholder="e.g. email@example.com"
+      [(ngModel)]="createNewInvoice.clientEmail"
+    />
+  </div>
+
+  <div class="mb-4">
+    <label class="form-label">Street Address</label>
+    <input type="text" class="form-control" [(ngModel)]="createNewInvoice.billTo!.street" />
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-4 mb-3">
+      <label class="form-label">City</label>
+      <input type="text" class="form-control" [(ngModel)]="createNewInvoice.billTo!.city" />
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Post Code</label>
+      <input type="text" class="form-control" [(ngModel)]="createNewInvoice.billTo!.postCode" />
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Country</label>
+      <input type="text" class="form-control" [(ngModel)]="createNewInvoice.billTo!.country" />
+    </div>
+  </div>
+
+  <!-- ================= INVOICE DETAILS ================= -->
+  <div class="row mb-4">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Invoice Date</label>
+      <input type="date" class="form-control" [(ngModel)]="createNewInvoice.invoiceDate" />
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Payment Terms</label>
+      <select class="form-select" [(ngModel)]="createNewInvoice.paymentTerms">
+        <option>Net 7 Days</option>
+        <option>Net 14 Days</option>
+        <option>Net 30 Days</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mb-5">
+    <label class="form-label">Project Description</label>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="e.g. Graphic Design Service"
+      [(ngModel)]="createNewInvoice.projectDescription"
+    />
+  </div>
+
+  <!-- ================= ITEM LIST ================= -->
+  <h6 class="text-primary fw-bold mb-3">Item List</h6>
+
+  <div *ngFor="let item of createNewInvoice.items; let i = index" class="row gx-3 mb-3">
+    <div class="col-md-4">
+      <label class="form-label">Item Name</label>
+      <input type="text" class="form-control" [(ngModel)]="item.itemName" />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Qty.</label>
+      <input
+        type="number"
+        class="form-control"
+        [(ngModel)]="item.quantity"
+        (change)="calculateTotal()"
+      />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Price</label>
+      <input
+        type="number"
+        class="form-control"
+        [(ngModel)]="item.price"
+        (change)="calculateTotal()"
+      />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Total</label>
+      <input
+        type="text"
+        class="form-control"
+        [value]="item.quantity * item.price"
+        disabled
+      />
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+      <button type="button" class="btn btn-outline-danger w-100" (click)="removeItem(i)">
+        <i class="bi bi-trash"></i>
+      </button>
+    </div>
+  </div>
+
+  <button type="button" class="btn btn-light w-100 mb-5" (click)="addNewItem()">+ Add New Item</button>
+
+  <!-- ================= INVOICE TOTAL ================= -->
+  <div class="row mb-4">
+    <div class="col-md-8"></div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h6 class="text-muted">Amount Due</h6>
+          <h4 class="fw-bold text-primary">{{ createNewInvoice.total | currency }}</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ACTION BUTTONS ================= -->
+  <div class="d-flex justify-content-end gap-3">
+    <button type="button" class="btn btn-outline-secondary" (click)="discard()">Discard</button>
+    <button type="button" class="btn btn-dark" (click)="saveDraft()">Save as Draft</button>
+    <button type="button" class="btn btn-primary" (click)="addInvoice()">Save & Send</button>
+  </div>
+</div>

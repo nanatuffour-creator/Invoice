@@ -1,0 +1,15 @@
+.card {
+  border-radius: 12px;
+  background-color: #f9f9fb;
+}
+
+.btn-primary {
+  background-color: #7c5dfa;
+  border: none;
+}
+
+.badge.bg-success {
+  background-color: #d1ffe5 !important;
+  color: #2aa66a !important;
+  font-weight: 600;
+}

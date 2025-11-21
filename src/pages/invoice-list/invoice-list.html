@@ -1,0 +1,61 @@
+<!-- Invoices Page Container -->
+<div class="container py-4 mt-5">
+  <!-- Header Row -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold mb-0">Invoices</h2>
+      <small class="text-muted">There are {{ invoiceList.length }} total invoices</small>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <!-- Filter dropdown -->
+      <select class="form-select w-auto" (change)="onFilterChange($event)">
+        <option value="all">All</option>
+        <option value="draft">Draft</option>
+        <option value="pending">Pending</option>
+        <option value="paid">Paid</option>
+      </select>
+      <!-- New Invoice button -->
+      <button class="btn btn-primary d-flex align-items-center gap-2 rounded-pill px-4" routerLink="/new">
+        <span class="fw-bold">+ New Invoice</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Invoice Item 1 -->
+  @for (invoice of invoiceList; track $index) {
+  <div class="card mb-3 shadow-sm border-0 px-3 py-3">
+    <div class="row align-items-center">
+      <div class="col-md-2 text-muted fw-semibold">{{ invoice.id }}</div>
+      <div class="col-md-3 text-muted">Due Jun 1, 2025</div>
+      <div class="col-md-3 fw-semibold">{{ invoice.clientName }}</div>
+      <div class="col-md-2 fw-bold">£{{ invoice.total }}</div>
+      <div class="col-md-2 d-flex justify-content-end align-items-center gap-1">
+        @if(invoice.status === "Paid"){
+        <span class="badge rounded-pill bg-success text-light px-3 py-2">{{ invoice.status }}</span>
+        }@else if(invoice.status === "Pending"){
+        <span class="badge rounded-pill bg-secondary text-light px-3 py-2">{{ invoice.status }}</span>
+        }@else if(invoice.status === "Draft"){
+        <span class="badge rounded-pill bg-warning text-light px-3 py-2">{{ invoice.status }}</span>
+        }
+
+        <button class="border-0 btn btn-ghost" [routerLink]="['/details', invoice.id]">
+          <svg
+            style="color: blue"
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="currentColor"
+            class="bi bi-chevron-right"
+            viewBox="0 0 16 16"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+</div>
