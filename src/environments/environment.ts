@@ -1,3 +1,3 @@
 export const environment = {
-    baseUrl : '/api/invoices'
+    baseUrl : 'https://your-json-server-host/api/invoices'
 };
