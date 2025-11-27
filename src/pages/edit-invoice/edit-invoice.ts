@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Invoice } from '../../interface/invoice';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-edit-invoice',
@@ -16,7 +17,7 @@ export class EditInvoice implements OnInit {
   http = inject(HttpClient);
   route = inject(ActivatedRoute);
   router = inject(Router);
-  url = 'http://localhost:3000/invoices';
+  url = environment.baseUrl;
 
   ngOnInit() {
     this.route.params.subscribe((params) => {

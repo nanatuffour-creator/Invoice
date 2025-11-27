@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { Invoice } from '../../interface/invoice';
 import { HttpClient } from '@angular/common/http';
 import { InvoiceListService } from '../../services/InvoiceList/invoice-list';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-new-invoice',
@@ -18,7 +19,7 @@ export class NewInvoice implements OnInit {
   http = inject(HttpClient);
   router = inject(Router);
   invoiceService = inject(InvoiceListService);
-  url = 'http://localhost:3000/invoices';
+  url = environment.baseUrl;
 
   constructor() {
     

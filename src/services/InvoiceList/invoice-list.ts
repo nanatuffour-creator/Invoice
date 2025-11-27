@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 })
 export class InvoiceListService {
   http = inject(HttpClient);
-  url = 'http://localhost:3000/invoices';
+  url = environment.baseUrl;
 
   getInvoices(): Observable<Invoice[]> {
     return this.http.get<Invoice[]>(`${this.url}`);
